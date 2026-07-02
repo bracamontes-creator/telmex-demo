@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Telmex - Plataforma Inteligente de Retencion</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#f5f7fa;padding:1.5rem;color:#0D1B2A}
+.logo{background:#003876;color:#fff;font-size:13px;font-weight:600;padding:4px 12px;border-radius:6px;display:inline-block}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+.make-badge{display:flex;align-items:center;gap:6px;font-size:11px;color:#555;background:#fff;border:1px solid #ddd;border-radius:6px;padding:4px 10px}
+.make-dot{width:7px;height:7px;border-radius:50%;background:#639922}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.25rem}
+.mc{background:#fff;border-radius:8px;padding:.75rem 1rem;border:1px solid #e5e7eb}
+.ml{font-size:11px;color:#888;margin-bottom:4px}
+.mv{font-size:22px;font-weight:600}
+.mv.r{color:#E24B4A}.mv.g{color:#639922}.mv.a{color:#EF9F27}
+.filters{display:flex;gap:8px;margin-bottom:10px}
+.fb{font-size:12px;padding:4px 14px;border-radius:20px;border:1px solid #ccc;background:#fff;cursor:pointer}
+.fb.on{background:#003876;color:#fff;border-color:#003876}
+.tw{background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;margin-bottom:1rem}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{font-size:11px;color:#888;text-align:left;padding:8px 10px;border-bottom:1px solid #e5e7eb;background:#f9fafb}
+td{font-size:13px;padding:8px 10px;border-bottom:1px solid #e5e7eb;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr.sel td{background:#EBF4FF}
+tr.cl{cursor:pointer}
+tr.cl:hover td{background:#f9fafb}
+.tb{display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:4px}
+.ta{background:#FCEBEB;color:#A32D2D}.tm{background:#FAEEDA;color:#854F0B}.tb2{background:#EAF3DE;color:#3B6D11}
+.sb{display:flex;align-items:center;gap:6px}
+.sbr{height:6px;border-radius:3px;background:#e5e7eb;flex:1;overflow:hidden}
+.sf{height:100%;border-radius:3px}
+.sf.a{background:#E24B4A}.sf.m{background:#EF9F27}.sf.b{background:#639922}
+.sn{font-size:12px;font-weight:600;min-width:30px;text-align:right}
+.dp{background:#fff;border:1px solid #378ADD;border-radius:12px;padding:1.25rem;margin-bottom:1rem}
+.dh{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid #e5e7eb}
+.dn{font-size:16px;font-weight:600}.dm{font-size:12px;color:#888;margin-top:3px}
+.dsn{font-size:28px;font-weight:600}
+.dsn.a{color:#E24B4A}.dsn.m{color:#EF9F27}.dsn.b{color:#639922}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem}
+.si{background:#f9fafb;border-radius:8px;padding:8px 10px}
+.sl{font-size:11px;color:#888;margin-bottom:3px}
+.sv{font-size:13px;font-weight:500}
+.sv.w{color:#EF9F27}.sv.d{color:#E24B4A}.sv.k{color:#639922}
+.ab{border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.ab.a{background:#FCEBEB;border:1px solid #F7C1C1}
+.ab.m{background:#FAEEDA;border:1px solid #FAC775}
+.ab.b{background:#EAF3DE;border:1px solid #C0DD97}
+.at{font-size:12px;font-weight:600;margin-bottom:4px}
+.at.a{color:#791F1F}.at.m{color:#633806}.at.b{color:#27500A}
+.ad{font-size:12px;color:#555;line-height:1.5}
+.ac{font-size:11px;color:#888;margin-top:4px}
+.btn-i{width:100%;padding:10px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:600;color:#fff;transition:opacity .15s}
+.btn-i.a{background:#E24B4A}.btn-i.m{background:#EF9F27}.btn-i.b{background:#639922;cursor:default;opacity:.6}
+.btn-i:hover:not([disabled]){opacity:.85}
+.log-area{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:1rem}
+.log-title{font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.log-empty{font-size:12px;color:#aaa;text-align:center;padding:1rem}
+.log-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #f0f0f0;font-size:12px}
+.log-row:last-child{border-bottom:none}
+.log-time{color:#aaa;min-width:60px;font-size:11px}
+.log-name{font-weight:600;flex:1}
+.log-status{font-size:11px;padding:2px 8px;border-radius:4px}
+.ls-ok{background:#EAF3DE;color:#3B6D11}.ls-err{background:#FCEBEB;color:#A32D2D}.ls-s{background:#E6F1FB;color:#185FA5}
+.sec{font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.pulse{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.pulse.a{background:#E24B4A}.pulse.m{background:#EF9F27}.pulse.b{background:#639922}
+</style></head><body>
+<div class="top">
+  <div style="display:flex;align-items:center;gap:12px">
+    <span class="logo">TELMEX</span>
+    <div>
+      <div style="font-size:15px;font-weight:600">Plataforma Inteligente de Retencion de Clientes</div>
+      <div style="font-size:11px;color:#888">Analisis predictivo diario · IA + Machine Learning · Actualizacion 06:00 hrs</div>
+    </div>
+  </div>
+  <div class="make-badge"><span class="make-dot"></span>Make conectado · Google Sheets activo</div>
+</div>
+<div class="metrics">
+  <div class="mc"><div class="ml">Clientes con riesgo de cancelacion</div><div class="mv r">3,847</div></div>
+  <div class="mc"><div class="ml">Clientes prioridad alta</div><div class="mv r">612</div></div>
+  <div class="mc"><div class="ml">Retencion piloto (10K)</div><div class="mv g">41.3%</div></div>
+  <div class="mc"><div class="ml">Acciones de retencion ejecutadas</div><div class="mv a" id="mCount">0</div></div>
+</div>
+<div class="sec">Clientes priorizados por IA</div>
+<div class="filters">
+  <button class="fb on" onclick="fil('todos',this)">Todos (8)</button>
+  <button class="fb" onclick="fil('alto',this)">Prioridad alta (3)</button>
+  <button class="fb" onclick="fil('medio',this)">Prioridad media (3)</button>
+  <button class="fb" onclick="fil('bajo',this)">Prioridad baja (2)</button>
+</div>
+<div class="tw"><table>
+  <thead><tr>
+    <th style="width:22%">Cliente</th><th style="width:18%">Servicio</th>
+    <th style="width:10%">Antiguedad</th><th style="width:20%">Score de riesgo</th>
+    <th style="width:12%">Segmento</th><th style="width:18%">Accion recomendada</th>
+  </tr></thead>
+  <tbody id="tbl"></tbody>
+</table></div>
+<div id="dp" style="display:none" class="dp"></div>
+<div class="log-area">
+  <div class="log-title">Historial de acciones de retencion</div>
+  <div id="logList"><div class="log-empty">Historial de acciones ejecutadas en tiempo real</div></div>
+</div>
+<script>
+const WH='https://hook.us2.make.com/e7cgziibe3d848gtqq51s137748d3soy';
+const clientes=[
+  {id:1,nombre:'Roberto Salinas',productos:'Internet + TV + Voz',ant:'6 anos',score:.91,tier:'alto',zona:'CDMX Norte',señal:'Llamada al agente de retencion',sigs:[{l:'Quejas abiertas',v:'3 sin resolver',c:'d'},{l:'Caida de consumo',v:'-42% en 30 dias',c:'d'},{l:'Pagos tardios',v:'2 ultimos meses',c:'w'},{l:'Portabilidad',v:'Consultada 14/may',c:'d'}],accion:'Llamada del agente (menos de 24 hrs)',oferta:'Upgrade velocidad gratis 3 meses + 20% descuento paquete',costo:'$450 MXN'},
+  {id:2,nombre:'Claudia Herrera',productos:'Internet + TV',ant:'4 anos',score:.87,tier:'alto',zona:'GDL Centro',señal:'Llamada al agente de retencion',sigs:[{l:'Caida de consumo',v:'-58% en 30 dias',c:'d'},{l:'Llamadas a CC',v:'4 en 90 dias',c:'w'},{l:'Cambio de plan',v:'Downgrade 45d',c:'w'},{l:'Debito automatico',v:'Cancelado',c:'d'}],accion:'Llamada del agente (menos de 24 hrs)',oferta:'Mes gratis + revision tecnica sin costo',costo:'$480 MXN'},
+  {id:3,nombre:'Mario Fuentes',productos:'Internet + Voz',ant:'3 anos',score:.82,tier:'alto',zona:'MTY Sur',señal:'Llamada al agente de retencion',sigs:[{l:'Debito automatico',v:'Cancelado hace 8d',c:'d'},{l:'Quejas abiertas',v:'1 sin resolver',c:'w'},{l:'Llamadas a CC',v:'3 en 90 dias',c:'w'},{l:'Portabilidad',v:'Sin registro',c:'k'}],accion:'Llamada del agente (menos de 24 hrs)',oferta:'25% descuento 2 meses + resolucion inmediata',costo:'$410 MXN'},
+  {id:4,nombre:'Patricia Vega',productos:'Internet + TV + Voz',ant:'8 anos',score:.68,tier:'medio',zona:'CDMX Sur',señal:'SMS + email personalizado',sigs:[{l:'Cambio de plan',v:'Elimino TV 60d',c:'w'},{l:'Llamadas a CC',v:'2 en 90 dias',c:'w'},{l:'Caida de consumo',v:'-18% en 30 dias',c:'w'},{l:'Pagos tardios',v:'Sin registro',c:'k'}],accion:'SMS + email personalizado',oferta:'Reconexion TV con 2 meses bonificados',costo:'$150 MXN'},
+  {id:5,nombre:'Jorge Mendoza',productos:'Internet',ant:'2 anos',score:.61,tier:'medio',zona:'PUE Centro',señal:'SMS + visita tecnica proactiva',sigs:[{l:'Llamadas a CC',v:'6 en 90 dias',c:'d'},{l:'Quejas abiertas',v:'2 sin resolver',c:'w'},{l:'Caida de consumo',v:'-12% en 30 dias',c:'w'},{l:'Pagos tardios',v:'Sin registro',c:'k'}],accion:'SMS + visita tecnica proactiva',oferta:'Diagnostico red gratis + 1 mes sin costo',costo:'$120 MXN'},
+  {id:6,nombre:'Ana Torres',productos:'Internet + TV',ant:'5 anos',score:.54,tier:'medio',zona:'QRO Norte',señal:'Email con oferta personalizada',sigs:[{l:'Pagos tardios',v:'3 en 6 meses',c:'w'},{l:'Llamadas a CC',v:'1 en 90 dias',c:'k'},{l:'Caida de consumo',v:'-8% en 30 dias',c:'w'},{l:'Portabilidad',v:'Sin registro',c:'k'}],accion:'Email con plan flexible',oferta:'Opcion pago quincenal sin cargo adicional',costo:'$90 MXN'},
+  {id:7,nombre:'Luis Campos',productos:'Internet',ant:'1 ano',score:.31,tier:'bajo',zona:'CDMX Oriente',señal:'Notificacion push en app',sigs:[{l:'Caida de consumo',v:'-9% en 30 dias',c:'w'},{l:'Quejas abiertas',v:'Sin registro',c:'k'},{l:'Llamadas a CC',v:'0 en 90 dias',c:'k'},{l:'Pagos tardios',v:'Sin registro',c:'k'}],accion:'Notificacion push en app',oferta:'Encuesta satisfaccion + oferta upgrade',costo:'$15 MXN'},
+  {id:8,nombre:'Sandra Rojas',productos:'Internet + TV',ant:'3 anos',score:.22,tier:'bajo',zona:'GDL Norte',señal:'Monitoreo pasivo',sigs:[{l:'Caida de consumo',v:'-4% en 30 dias',c:'k'},{l:'Quejas abiertas',v:'Sin registro',c:'k'},{l:'Llamadas a CC',v:'0 en 90 dias',c:'k'},{l:'Pagos tardios',v:'Sin registro',c:'k'}],accion:'Sin accion requerida',oferta:'Monitoreo pasivo · revision en 30 dias',costo:'$0 MXN'},
+];
+let cf='todos',sid=null,logs=[],cnt=0;
+function tc(t){return t==='alto'?'a':t==='medio'?'m':'b'}
+function tl(t){return t==='alto'?'Alta':t==='medio'?'Media':'Baja'}
+function tbc(t){return t==='alto'?'ta':t==='medio'?'tm':'tb2'}
+function renderTable(){
+  const list=cf==='todos'?clientes:clientes.filter(c=>c.tier===cf);
+  document.getElementById('tbl').innerHTML=list.map(c=>{
+    const pct=Math.round(c.score*100);const t=tc(c.tier);
+    return `<tr class="cl${c.id===sid?' sel':''}" onclick="selC(${c.id})">
+      <td><strong>${c.nombre}</strong><br><span style="font-size:11px;color:#888">${c.zona}</span></td>
+      <td style="font-size:12px;color:#555">${c.productos}</td>
+      <td style="font-size:12px">${c.ant}</td>
+      <td><div class="sb"><div class="sbr"><div class="sf ${t}" style="width:${pct}%"></div></div><span class="sn" style="color:${t==='a'?'#E24B4A':t==='m'?'#EF9F27':'#639922'}">${pct}%</span></div></td>
+      <td><span class="tb ${tbc(c.tier)}"><span class="pulse ${t}"></span>${tl(c.tier)}</span></td>
+      <td style="font-size:11px;color:#555">${c.señal}</td>
+    </tr>`;
+  }).join('');
+}
+function selC(id){
+  sid=id;renderTable();
+  const c=clientes.find(x=>x.id===id);const t=tc(c.tier);const pct=Math.round(c.score*100);
+  const dp=document.getElementById('dp');dp.style.display='block';
+  const isBajo=c.tier==='bajo';
+  dp.innerHTML=`<div class="dh">
+    <div><div class="dn">${c.nombre}</div><div class="dm">${c.productos} · ${c.ant} · ${c.zona}</div></div>
+    <div style="text-align:right"><div class="dsn ${t}">${pct}%</div><div style="font-size:11px;color:#888">score de riesgo</div>
+    <span class="tb ${tbc(c.tier)}" style="margin-top:4px;display:inline-block"><span class="pulse ${t}"></span>Prioridad ${tl(c.tier)}</span></div>
+  </div>
+  <div class="sec" style="margin-bottom:8px">Senales detectadas por IA (90 dias)</div>
+  <div class="sg">${c.sigs.map(s=>`<div class="si"><div class="sl">${s.l}</div><div class="sv ${s.c}">${s.v}</div></div>`).join('')}</div>
+  <div class="ab ${t}">
+    <div class="at ${t}">${t==='a'?'Accion inmediata requerida':t==='m'?'Accion digital automatizada':'Monitoreo pasivo'}</div>
+    <div class="ad"><strong>Canal:</strong> ${c.accion}</div>
+    <div class="ad"><strong>Oferta:</strong> ${c.oferta}</div>
+    <div class="ac">Costo estimado: ${c.costo}</div>
+  </div>
+  <button class="btn-i ${t}" ${isBajo?'disabled':''} onclick="enviar(${c.id})">${isBajo?'Sin accion requerida':'Ejecutar accion de retencion'}</button>
+  <div id="sm-${c.id}" style="font-size:12px;text-align:center;margin-top:6px;color:#888;min-height:18px"></div>`;
+}
+async function enviar(id){
+  const c=clientes.find(x=>x.id===id);
+  const btn=document.querySelector('.btn-i');
+  const msg=document.getElementById('sm-'+id);
+  if(!btn||c.tier==='bajo')return;
+  btn.disabled=true;btn.textContent='Enviando accion...';
+  if(msg)msg.innerHTML='<span style="color:#185FA5">Conectando con Make y Google Sheets...</span>';
+  const now=new Date();
+  const ts=now.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  addLog(c.nombre,ts,'sending');
+  try{
+    await fetch(WH,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({timestamp:now.toISOString(),nombre:c.nombre,score:Math.round(c.score*100)+'%',tier:tl(c.tier),productos:c.productos,antiguedad:c.ant,zona:c.zona,oferta:c.oferta,costo_estimado:c.costo,canal:c.accion})});
+    cnt++;document.getElementById('mCount').textContent=cnt;
+    updateLog(c.nombre,'ok');
+    btn.textContent='Accion registrada en Google Sheets';btn.style.background='#639922';
+    if(msg)msg.innerHTML='<span style="color:#639922">Accion ejecutada · fila registrada en Google Sheets</span>';
+  }catch(e){
+    updateLog(c.nombre,'err');btn.disabled=false;btn.textContent='Reintentar';
+    if(msg)msg.innerHTML='<span style="color:#E24B4A">Error. Revisa que Make este activo.</span>';
+  }
+}
+function addLog(n,ts,s){logs.unshift({n,ts,s});renderLog()}
+function updateLog(n,s){const i=logs.find(l=>l.n===n&&l.s==='sending');if(i)i.s=s;renderLog()}
+function renderLog(){
+  const el=document.getElementById('logList');
+  if(!logs.length){el.innerHTML='<div class="log-empty">Historial de acciones ejecutadas en tiempo real</div>';return;}
+  el.innerHTML=logs.map(l=>`<div class="log-row"><span class="log-time">${l.ts}</span><span class="log-name">${l.n}</span><span class="log-status ${l.s==='ok'?'ls-ok':l.s==='err'?'ls-err':'ls-s'}">${l.s==='ok'?'Accion ejecutada':l.s==='err'?'Error':'Enviando...'}</span></div>`).join('');
+}
+function fil(tier,btn){cf=tier;document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');sid=null;document.getElementById('dp').style.display='none';renderTable()}
+renderTable();
+</script>
+</body></html>
